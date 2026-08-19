@@ -70,5 +70,13 @@
         "file": "Exercise1/ComplicatedBank.sol"
       }
     }
+  },
+  "Exercise1/LotteryStu.sol": {
+    "__sources__": {
+      "Exercise1/LotteryStu.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.30;\r\n\r\ncontract Lottery {\r\n    address public manager;\r\n    address [] public players;\r\n    uint public winnerIndex;         // for testing\r\n    uint public totalParticipant;    // for testing\r\n    address public winnerPlayer;     // for testing\r\n\r\n    constructor() {\r\n        manager = msg.sender;\r\n\r\n    }\r\n\r\n\r\n    function enter() payable public {\r\n        require(msg.value >= 0.001 ether, \"Please enter more than 0.01 Ether\");\r\n        players.push(msg.sender);\r\n    }\r\n\r\n    function pickWinner()  public {\r\n        require(msg.sender == manager, \"ONLY manager\");\r\n        uint index = random() % players.length;\r\n        winnerIndex = index;  // for testing\r\n        (bool success,) = players[index].call{value: (address(this).balance)}(\"\");\r\n        require(success, \"Transfer failed\");\r\n         winnerPlayer = players[index];\r\n         totalParticipant = players.length;    \r\n         players = new address [](0);\r\n    }\r\n\r\n    function random() private view returns (uint) {\r\n        return uint(keccak256(abi.encodePacked(block.prevrandao, block.timestamp, players)));\r\n\r\n    }\r\n}",
+        "file": "Exercise1/LotteryStu.sol"
+      }
+    }
   }
 }
